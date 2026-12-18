@@ -27,24 +27,47 @@ This lab provides a step-by-step guide to building a Dockerfile for an Ubuntu co
    ```
 
 3. Paste the following content into the Dockerfile:
-   ```dockerfile
-   FROM ubuntu:18.04
-   MAINTAINER ADMIN "admin@cloudthat.com"
-   ENV DEBIAN_FRONTEND=noninteractive
-   RUN apt-get update && \
-       apt-get -q -y install apache2 \
-       php7.2 \
-       php7.2-fpm \
-       php7.2-mysql \
-       libapache2-mod-php7.2
-   ADD http://wordpress.org/latest.tar.gz /tmp
-   RUN tar xzvf /tmp/latest.tar.gz -C /tmp && \
-       cp -R /tmp/wordpress/* /var/www/html
-   RUN rm /var/www/html/index.html && \
-       chown -R www-data:www-data /var/www/html
-   EXPOSE 80
-   CMD ["/bin/bash","-c","service apache2 start && sleep 5000"]
-   ```
+```dockerfile
+   
+FROM ubuntu:22.04
+
+LABEL maintainer="ADMIN <admin@cloudthat.com>"
+
+ENV DEBIAN_FRONTEND=noninteractive
+
+# Install Apache, PHP and required extensions
+RUN apt-get update && \
+    apt-get install -y \
+    apache2 \
+    php \
+    php-fpm \
+    php-mysql \
+    libapache2-mod-php \
+    curl \
+    tar && \
+    apt-get clean && \
+    rm -rf /var/lib/apt/lists/*
+
+# Download latest WordPress
+ADD https://wordpress.org/latest.tar.gz /tmp/latest.tar.gz
+
+# Extract and copy WordPress files
+RUN tar -xzf /tmp/latest.tar.gz -C /tmp && \
+    cp -R /tmp/wordpress/* /var/www/html/ && \
+    rm -rf /tmp/wordpress /tmp/latest.tar.gz
+
+# Remove default Apache page
+RUN rm -f /var/www/html/index.html && \
+    chown -R www-data:www-data /var/www/html
+
+# Enable Apache
+RUN a2enmod php*
+
+EXPOSE 80
+
+CMD ["apachectl", "-D", "FOREGROUND"]
+
+```
 
    Save and exit the editor.
 
