@@ -117,11 +117,33 @@ This lab provides a step-by-step guide to building a Dockerfile for an Ubuntu co
 
 ---
 
-## Explanation of Key Steps
-- **Dockerfile**: Builds an Ubuntu-based container with Apache, PHP, and WordPress installed.
-- **Custom Network**: The `ct-bridge` network allows MySQL and WordPress containers to communicate securely.
-- **MySQL Environment Variables**: Configure the MySQL container with database details required by WordPress.
-- **Port Mapping**: The WordPress container's port 80 is mapped to the host's port 80, making the application accessible.
+### Step 7: Push image to hub.docker.com 
 
----
+Check local images
+```
+sudo docker images
+```
+Tag the image
+```
+sudo docker tag nginx:latest USERNAME/ubuntu-demo:v1
+```
 
+Login to Docker Hub
+```
+sudo docker login -u USERNAME
+```
+
+Push image
+```
+sudo docker push USERNAME/ubuntu-demo:v1
+```
+
+Pull image
+```
+sudo docker pull USERNAME/ubuntu-demo:v1
+```
+
+Run container from Docker Hub image
+```
+sudo docker run -d -p 8082:80 USERNAME/ubuntu-demo:v1
+```
