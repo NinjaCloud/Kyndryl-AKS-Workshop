@@ -98,13 +98,7 @@ spec:
         configMapKeyRef:
           name: demo-config
           key: APP_COLOR
-    volumeMounts:
-    - name: cm-volume
-      mountPath: /etc/config
-  volumes:
-  - name: cm-volume
-    configMap:
-      name: demo-config
+
 ```
 
 Apply:
