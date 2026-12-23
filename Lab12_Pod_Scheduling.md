@@ -277,20 +277,20 @@ Create `pod-with-toleration.yaml`.
 apiVersion: v1
 kind: Pod
 metadata:
-  name: nginx-with-toleration
+  labels:
+    release: qa
+  name: tolerations-release-qa
 spec:
-  nodeSelector:
-    environment: testing
-  tolerations:
-  - key: app
-    operator: Equal
-    value: backend
-    effect: NoSchedule
   containers:
-  - name: nginx
-    image: nginx:latest
-    ports:
-    - containerPort: 80
+  - image: nginx
+    name: nginx
+  dnsPolicy: ClusterFirst
+  restartPolicy: Always
+  tolerations:
+    - key: "app"
+      operator: "Equal"
+      value: "backend"
+      effect: "NoSchedule"
 ```
 
 Create the Pod:
