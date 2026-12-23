@@ -39,6 +39,7 @@ metadata:
 
 ```
 kubectl get ns
+kubectl apply -f sa-token.yaml
 ```
 
 #### Create a new Role and RoleBinding 
