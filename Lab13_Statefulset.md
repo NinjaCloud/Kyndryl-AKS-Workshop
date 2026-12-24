@@ -95,7 +95,7 @@ spec:
       name: www
     spec:
       accessModes: ["ReadWriteOnce"]
-      storageClassName: "standard"
+      storageClassName: "default"
       resources:
         requests:
           storage: 1Gi
